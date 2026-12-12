@@ -7,6 +7,7 @@ A small Solidity escrow for fixed-value deals where neither side should move fir
 - `deposit()` accepts exactly the configured amount from the payer before the deadline.
 - `confirm()` records payer or payee confirmation; the second confirmation releases funds to the payee.
 - `refund()` returns the deposit to the payer after the deadline.
+- The payee can also trigger `refund()` after the deadline; funds still return to the payer.
 - `adminRefund()` is a duplicate safety path for the deployer after the deadline.
 - Direct ETH transfers are rejected; funding must go through `deposit()`.
 - Status moves from Created to Funded, then Released or Refunded.
